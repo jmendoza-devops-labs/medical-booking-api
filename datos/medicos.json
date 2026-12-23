@@ -1,1 +1,32 @@
-[]
+[
+    {
+        "id": 1,
+        "nombre": "Carlos Mendoza",
+        "especialidad_id": 1,
+        "activo": true
+    },
+    {
+        "id": 2,
+        "nombre": "Andrea Torres",
+        "especialidad_id": 1,
+        "activo": true
+    },
+    {
+        "id": 3,
+        "nombre": "Luis Ramírez",
+        "especialidad_id": 2,
+        "activo": true
+    },
+    {
+        "id": 4,
+        "nombre": "María Fernández",
+        "especialidad_id": 3,
+        "activo": true
+    },
+    {
+        "id": 5,
+        "nombre": "Pedro Sánchez",
+        "especialidad_id": 1,
+        "activo": false
+    }
+]
