@@ -116,9 +116,12 @@ python -m uvicorn main:app --reload
 
 ## 9. Funciones disponibles
 
-| Método | Endpoint | Descripción |
-|---|---|---|
-| GET | /health | Verificar el estado de la API |
+| Historia | Funcionalidad | Método | Endpoint |
+|---|---|---|---|
+| Técnica | Verificar el estado de la API | GET | `/health` |
+| SRM-4 | Consultar especialidades médicas activas | GET | `/especialidades` |
+| SRM-5 | Consultar médicos activos por especialidad | GET | `/especialidades/{especialidad_id}/medicos` |
+| SRM-6 | Consultar horarios disponibles por médico y fecha | GET | `/medicos/{medico_id}/horarios?fecha=YYYY-MM-DD` |
 
 ### Ejemplo de respuesta
 
@@ -144,6 +147,9 @@ de usuario se encuentran documentados en:
 - [Requerimientos funcionales](docs/requerimientos.md)
 
 ## 12. Convenciones de desarrollo
+
+- [Acuerdos de trabajo y Definition of Done](docs/acuerdos-de-trabajo.md).
+- Tests: se ejecutan en cada PR con GitHub Actions (workflow CI, job tests).
 
 ### Ramas
 
@@ -209,3 +215,4 @@ Proyecto desarrollado con fines académicos.
 
 Todos los datos utilizados son ficticios y no contienen
 información real de pacientes.
+
