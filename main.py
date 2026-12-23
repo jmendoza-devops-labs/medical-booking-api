@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from datetime import date
 
 from fastapi import FastAPI, HTTPException
 
@@ -24,6 +25,60 @@ MEDICOS = json.loads(
         encoding="utf-8"
     )
 )
+
+HORARIOS = json.loads(
+    (RUTA_DATOS / "horarios.json").read_text(
+        encoding="utf-8"
+    )
+)
+
+@app.get(
+    "/medicos/{medico_id}/horarios",
+    tags=["Horarios"],
+)
+def consultar_horarios_disponibles(
+    medico_id: int,
+    fecha: date,
+):
+    if fecha < date.today():
+        raise HTTPException(
+            status_code=400,
+            detail="La fecha no puede ser anterior a hoy",
+        )
+
+    medico = next(
+        (
+            item
+            for item in MEDICOS
+            if item["id"] == medico_id and item["activo"]
+        ),
+        None,
+    )
+
+    if medico is None:
+        raise HTTPException(
+            status_code=404,
+            detail="El médico no existe o está inactivo.",
+        )
+
+    horarios_disponibles = [
+        {
+            "id": horario["id"],
+            "medico_id": horario["medico_id"],
+            "fecha": horario["fecha"],
+            "hora": horario["hora"],
+        }
+        for horario in HORARIOS
+        if horario["medico_id"] == medico_id
+        and horario["fecha"] == fecha.isoformat()
+        and horario["estado"] == "Disponible"
+    ]
+
+    return sorted(
+        horarios_disponibles,
+        key=lambda horario: horario["hora"],
+    )
+
 
 
 @app.get("/health", tags=["Health"])

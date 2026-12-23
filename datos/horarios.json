@@ -1,1 +1,37 @@
-[]
+[
+    {
+        "id": 1,
+        "medico_id": 1,
+        "fecha": "2026-12-29",
+        "hora": "10:00",
+        "estado": "Disponible"
+    },
+    {
+        "id": 2,
+        "medico_id": 1,
+        "fecha": "2026-12-29",
+        "hora": "09:00",
+        "estado": "Disponible"
+    },
+    {
+        "id": 3,
+        "medico_id": 1,
+        "fecha": "2026-12-29",
+        "hora": "11:00",
+        "estado": "Reservado"
+    },
+    {
+        "id": 4,
+        "medico_id": 1,
+        "fecha": "2026-12-29",
+        "hora": "12:00",
+        "estado": "Bloqueado"
+    },
+    {
+        "id": 5,
+        "medico_id": 2,
+        "fecha": "2026-12-29",
+        "hora": "08:00",
+        "estado": "Disponible"
+    }
+]
