@@ -1,1 +1,27 @@
-[]
+[
+    {
+        "id": 1,
+        "nombre": "Cardiología",
+        "activo": true
+    },
+    {
+        "id": 2,
+        "nombre": "Dermatología",
+        "activo": true
+    },
+    {
+        "id": 3,
+        "nombre": "Pediatría",
+        "activo": true
+    },
+    {
+        "id": 4,
+        "nombre": "Traumatología",
+        "activo": true
+    },
+    {
+        "id": 5,
+        "nombre": "Neurología",
+        "activo": false
+    }
+]
